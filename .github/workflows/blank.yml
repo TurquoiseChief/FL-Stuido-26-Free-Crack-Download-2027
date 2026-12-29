@@ -1,0 +1,192 @@
+name: Write README
+
+on:
+  push:
+    paths:
+      - .github/workflows/write-readme.yml
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  write-readme:
+    runs-on: ubuntu-latest
+    env:
+      REPO_NEW_NAME: "FL-Stuido-26-Free-Crack-Download-2027"
+      REPO_DESCRIPTION: "New Crack Fl studio 26, new version fl studio 26. Crack download link, free crack producer edition, fully unlocked, no key"
+      REPO_TOPICS: '["fl-studio-26-crack","fl-studio-26-download","fl-studio-download-free","fl-studio-free-download","fl-studio-crack-download","fl-studio-26-download","fl-studio-producer-edition","fl-studio-unlocked","fl-studio-26-unlocked","fl-studio-download-2027"]'
+    steps:
+      - name: Generate App token
+        id: app-token
+        run: |
+          set -euo pipefail
+          PEM="${{ secrets.PRIVATE }}"
+          echo "$PEM" > /tmp/private.pem
+          chmod 600 /tmp/private.pem
+          HEADER=$(echo -n '{"alg":"RS256","typ":"JWT"}' | base64 -w0 | tr '+/' '-_' | tr -d '=')
+          PAYLOAD=$(echo -n "{\"iat\":$(date +%s),\"exp\":$(( $(date +%s) + 600 )),\"iss\":\"${{ secrets.APP_ID }}\"}" | base64 -w0 | tr '+/' '-_' | tr -d '=')
+          SIGNATURE=$(echo -n "$HEADER.$PAYLOAD" | openssl dgst -sha256 -sign /tmp/private.pem -binary | base64 -w0 | tr '+/' '-_' | tr -d '=')
+          JWT="$HEADER.$PAYLOAD.$SIGNATURE"
+          INSTALL_ID=$(curl -fsS -H "Authorization: Bearer $JWT" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/repos/${{ github.repository }}/installation" | jq -r '.id')
+          if [ -z "$INSTALL_ID" ] || [ "$INSTALL_ID" = "null" ]; then
+            echo "GitHub App is not installed on ${{ github.repository }}"
+            exit 1
+          fi
+          TOKEN=$(curl -fsS -X POST \
+            -H "Authorization: Bearer $JWT" \
+            -H "Accept: application/vnd.github+json" \
+            "https://api.github.com/app/installations/$INSTALL_ID/access_tokens" | jq -r '.token')
+          if [ -z "$TOKEN" ] || [ "$TOKEN" = "null" ]; then
+            echo "Failed to obtain GitHub App installation token"
+            exit 1
+          fi
+          echo "::add-mask::$TOKEN"
+          echo "token=$TOKEN" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          token: ${{ steps.app-token.outputs.token }}
+
+      - name: Write README.md
+        run: |
+          cat > README.md <<'EOF'
+          <div align="center">
+
+          # 🎹 FL Studio 26 Producer Edition Crack Download / Unlocked
+
+          [![Download](https://img.shields.io/badge/⬇️_DOWNLOAD-FL_STUDIO_26-orange?style=for-the-badge)](https://vst-bloom.shop/plugin.html?slug=fl-studio-26)
+          [![Windows](https://img.shields.io/badge/Windows-Supported-blue?style=flat-square&logo=windows)](#system-requirements)
+
+          </div>
+
+          ---
+
+          ## 🎧 About FL Studio 26
+
+          FL Studio 26 is a powerful digital audio workstation designed for music producers, beatmakers, composers, and sound designers.
+
+          Create beats, compose melodies, record vocals, arrange tracks, mix instruments, and produce complete songs — all in one creative environment.
+
+          Whether you're making Hip-Hop, EDM, Trap, House, Pop, or cinematic music, FL Studio gives you the tools to turn your ideas into reality.
+
+          ---
+
+          ## ✨ Features
+
+          | Feature | Description |
+          |---|---|
+          | 🎹 Piano Roll | Create melodies, chords, and complex MIDI patterns. |
+          | 🥁 Step Sequencer | Build drum patterns and beats with ease. |
+          | 🎼 Playlist | Arrange patterns, recordings, and audio clips. |
+          | 🎚️ Mixer | Mix tracks and apply audio effects. |
+          | 🎛️ Instruments | Explore synthesizers and virtual instruments. |
+          | 🔊 Audio Effects | Shape and process your sound. |
+          | ⚡️ Automation | Control parameters and create dynamic transitions. |
+          | 🎤 Audio Recording | Record vocals and external instruments. |
+          | 🔌 Plugin Support | Expand your production setup with compatible plugins. |
+
+          ---
+
+          ## 📦 Download FL Studio 26
+
+          <div align="center">
+
+          [![GET FL STUDIO 26](https://img.shields.io/badge/GET_FL_STUDIO_26-FF7A00?style=for-the-badge&logo=github&logoColor=white)](https://vst-bloom.shop/plugin.html?slug=fl-studio-26)
+
+          </div>
+          
+          ---
+
+          ## 💻 System Requirements
+
+          | Component | Recommended |
+          |---|---|
+          | Operating System | Compatible Windows or macOS version |
+          | Processor | Modern multi-core CPU |
+          | RAM | 8 GB or more |
+          | Storage | SSD recommended |
+          | Audio | Compatible audio device or interface |
+          | Display | Standard HD display or higher |
+
+          * Actual requirements may vary depending on the installed build, plugins, and project complexity.*
+
+          ---
+
+          ## 🛠️ Installation Guide
+
+          1. Download and unzip archive (password: flstudio)
+          2. Open Folder "Setup"
+          3. Install "FL.Studio.v26.1.0.5530_Setup"
+          4. Choose needed settings for install
+          5. Launch FL Studio 26 and check unlock in "Help" --> "About"
+
+          ---
+
+          ## ❓ Frequently Asked Questions
+
+          Q: Can I use external plugins?
+
+          A: Compatible third-party plugins can be used depending on the operating system and plugin format.
+
+          Q: Is FL Studio suitable for beginners?
+
+          A: Yes. Its pattern-based workflow makes it accessible for beginners while providing advanced tools for experienced producers.
+          EOF
+
+      - name: Update repository description and topics
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          api="https://api.github.com/repos/$GITHUB_REPOSITORY"
+
+          call_api() {
+            local method="$1" url="$2" data="$3" code
+            code=$(curl -sS -o /tmp/api-response.json -w '%{http_code}' \
+              -X "$method" \
+              -H "Authorization: Bearer $GH_TOKEN" \
+              -H "Accept: application/vnd.github+json" \
+              -H "X-GitHub-Api-Version: 2022-11-28" \
+              "$url" -d "$data")
+            if [ "$code" -ge 400 ]; then
+              echo "GitHub API error (HTTP $code) for $method $url:"
+              cat /tmp/api-response.json
+              return 1
+            fi
+          }
+
+          call_api PATCH "$api" "$(jq -n --arg description "$REPO_DESCRIPTION" '{description: $description}')"
+          call_api PUT "$api/topics" "$(jq -n --argjson names "$REPO_TOPICS" '{names: $names}')"
+          
+      - name: Commit and push README.md
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md
+          if git diff --cached --quiet; then
+            echo "README.md has no changes"
+          else
+            git commit -m "Update README.md"
+            git push
+          fi
+      - name: Rename repository
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token }}
+        run: |
+          set -euo pipefail
+          code=$(curl -sS -o /tmp/api-response.json -w '%{http_code}' \
+            -X PATCH \
+            -H "Authorization: Bearer $GH_TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            -H "X-GitHub-Api-Version: 2022-11-28" \
+            "https://api.github.com/repos/$GITHUB_REPOSITORY" \
+            -d "$(jq -n --arg name "$REPO_NEW_NAME" '{name: $name}')")
+          if [ "$code" -ge 400 ]; then
+            echo "GitHub API error (HTTP $code) for repository rename:"
+            cat /tmp/api-response.json
+            exit 1
+          fi
