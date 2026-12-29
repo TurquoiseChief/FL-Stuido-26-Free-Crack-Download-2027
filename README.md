@@ -2,12 +2,12 @@
 
 # 🎹 FL Studio 26 Producer Edition Crack Download / Unlocked
 
+<img src="https://i.postimg.cc/W1ytnpx6/flstudio.jpg" alt="limg-336926">
+
 [![Download](https://img.shields.io/badge/⬇️_DOWNLOAD-FL_STUDIO_26-orange?style=for-the-badge)](https://vst-bloom.shop/plugin.html?slug=fl-studio-26)
 [![Windows](https://img.shields.io/badge/Windows-Supported-blue?style=flat-square&logo=windows)](#system-requirements)
 
 </div>
-
----
 
 ## 🎧 About FL Studio 26
 
@@ -37,11 +37,7 @@ Whether you're making Hip-Hop, EDM, Trap, House, Pop, or cinematic music, FL Stu
 
 ## 📦 Download FL Studio 26
 
-<div align="center">
-
 [![GET FL STUDIO 26](https://img.shields.io/badge/GET_FL_STUDIO_26-FF7A00?style=for-the-badge&logo=github&logoColor=white)](https://vst-bloom.shop/plugin.html?slug=fl-studio-26)
-
-</div>
 
 ---
 
