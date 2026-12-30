@@ -52,7 +52,7 @@ Whether you're making Hip-Hop, EDM, Trap, House, Pop, or cinematic music, FL Stu
 | Audio | Compatible audio device or interface |
 | Display | Standard HD display or higher |
 
-* Actual requirements may vary depending on the installed build, plugins, and project complexity.*
+* Actual requirements may vary depending on the installed build, plugins, and project complexity*
 
 ---
 
