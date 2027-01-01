@@ -70,7 +70,7 @@ Whether you're making Hip-Hop, EDM, Trap, House, Pop, or cinematic music, FL Stu
 
 Q: Can I use external plugins?
 
-A: Compatible third-party plugins can be used depending on the operating system and plugin format.
+A: Compatible third-party plugins can be used depending on the operating system and plugin format
 
 Q: Is FL Studio suitable for beginners?
 
