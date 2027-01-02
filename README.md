@@ -15,7 +15,7 @@ FL Studio 26 is a powerful digital audio workstation designed for music producer
 
 Create beats, compose melodies, record vocals, arrange tracks, mix instruments, and produce complete songs — all in one creative environment.
 
-Whether you're making Hip-Hop, EDM, Trap, House, Pop, or cinematic music, FL Studio gives you the tools to turn your ideas into reality.
+Whether you're making Hip-Hop, EDM, Trap, House, Pop, or cinematic music, FL Studio gives you the tools to turn your ideas into reality
 
 ---
 
